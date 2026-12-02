@@ -9,6 +9,7 @@ FROM node:26.14.0-alpine3.24 AS fnl_base_image
 
 ## Update Alpine
 RUN apk update && apk upgrade --no-cache
+RUN apk update && apk upgrade --no-cache openssl libssl3 libcrypto3
 
 ## Update Alpine openssl
 # Dynamically pulls the latest, patched version (3.5.7-r0 or newer)
