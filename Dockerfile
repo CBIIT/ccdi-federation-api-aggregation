@@ -2,13 +2,14 @@
 # If you need more help, visit the Dockerfile reference guide at
 # https://docs.docker.com/engine/reference/builder/
 
-#ARG NODE_VERSION=26.13.0
+#ARG NODE_VERSION=26.15.0
 
-#FROM node:${NODE_VERSION}-alpine3.24
-FROM node:26.13.0-alpine3.24 AS fnl_base_image
+#FROM node:${NODE_VERSION}-alpine3.25
+FROM node:26.15.0-alpine3.25 AS fnl_base_image
 
 ## Update Alpine
 RUN apk update && apk upgrade --no-cache
+RUN apk update && apk upgrade --no-cache openssl libssl3 libcrypto3
 
 ## Update Alpine openssl
 # Dynamically pulls the latest, patched version (3.5.7-r0 or newer)
@@ -25,11 +26,11 @@ ENV NEW_RELIC_DISTRIBUTED_TRACING_ENABLED=true
 ENV NEW_RELIC_LOG=stdout
 
 WORKDIR /usr/src/app
-ENV NPM_VERSION=12.2.1
+ENV NPM_VERSION=12.2.3
 RUN npm install -g npm@${NPM_VERSION}
-RUN npm install -g glob@14.0.3
-RUN npm install -g tar@7.5.22
-RUN npm install -g minimatch@11.0.4
+RUN npm install -g glob@15.0.3
+RUN npm install -g tar@8.1.7
+RUN npm install -g minimatch@11.0.12
 
 # Download dependencies as a separate step to take advantage of Docker's caching.
 # Leverage a cache mount to /root/.npm to speed up subsequent builds.
