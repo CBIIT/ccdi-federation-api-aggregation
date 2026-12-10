@@ -33,18 +33,19 @@
   },
   "homepage": "https://github.com/CBIIT/ccdi-federation-api-aggregation#readme",
   "dependencies": {
-    "axios": "^1.21.1",
+    "axios": "^1.22.0",
+    "body-parser": "2.4.0",
     "dd-trace": "^6.27.0",
     "dotenv": "^18.0.10",
     "express": ">=5.3.0",
-    "js-yaml": "^5.5.0",
+    "follow-redirects": "1.16.3",
+    "js-yaml": "^5.6.0",
     "newrelic": "latest",
     "process": "^0.11.10",
     "psl": "^1.15.0",
-    "qs": "^6.17.1",
+    "qs": "^6.17.2",
     "tar-fs": "^3.1.4",
-    "follow-redirects": "1.16.3",
-    "body-parser": "2.4.0"
+    "ws": "^8.23.2"
   },
   "overrides": {
     "brace-expansion": "^5.0.13",
@@ -56,8 +57,7 @@
     "tar": "^8.0.2",
     "undici": "^8.14.0",
     "minimatch": "^11.0.9",
-    "@grpc/grpc-js": "1.14.7",
-    "ws": "^8.23.0"
+    "@grpc/grpc-js": "1.14.7"
   },
   "allowScripts": {
     "protobufjs": true,
